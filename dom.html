@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Collection</title>
+
+    
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Book Collection</h1>
+
+        <form id="bookForm">
+
+            <input
+                type="text"
+                id="bookTitle"
+                placeholder="Book Title"
+                required
+            >
+
+            <input
+                type="text"
+                id="bookAuthor"
+                placeholder="Author"
+                required
+            >
+
+            <button type="submit">Add Book</button>
+
+        </form>
+
+        <table id="bookTable">
+
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <script>
+
+        // Select Form
+        document.getElementById("bookForm").addEventListener("submit", function(event) {
+
+            // Prevent page refresh
+            event.preventDefault();
+
+            // Get input values
+            const title = document.getElementById("bookTitle").value.trim();
+            const author = document.getElementById("bookAuthor").value.trim();
+
+            // Check empty values
+            if (title === "" || author === "") {
+                alert("Please enter book title and author!");
+                return;
+            }
+
+            // Select table body
+            const tableBody = document.querySelector("#bookTable tbody");
+
+            // Create new row
+            const newRow = tableBody.insertRow();
+
+            // Create cells
+            const titleCell = newRow.insertCell(0);
+            const authorCell = newRow.insertCell(1);
+            const actionCell = newRow.insertCell(2);
+
+            // Add book information
+            titleCell.textContent = title;
+            authorCell.textContent = author;
+
+            // Create Delete Button
+            const deleteButton = document.createElement("button");
+
+            deleteButton.textContent = "Delete";
+            deleteButton.className = "deleteBtn";
+
+            // Delete Book
+            deleteButton.addEventListener("click", function() {
+                newRow.remove();
+            });
+
+            // Add Delete Button to table
+            actionCell.appendChild(deleteButton);
+
+            // Reset Form
+            document.getElementById("bookForm").reset();
+
+            // Focus on Book Title
+            document.getElementById("bookTitle").focus();
+
+        });
+
+    </script>
+
+</body>
+</html>

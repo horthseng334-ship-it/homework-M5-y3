@@ -1,0 +1,113 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 30px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+h1 {
+    text-align: center;
+    color: #13079e;
+    font-size: 40px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    box-sizing: border-box;
+    border: 1px solid #da8686;
+    border-radius: 5px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border: 2px solid #13079e;
+}
+
+button {
+    background: #d30b0e;
+    color: white;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: #eee;
+}
+
+.edit {
+    background: #007bff;
+    color: white;
+    width: auto;
+    padding: 8px 12px;
+}
+
+
+.delete {
+    background: #dc3545;
+    color: white;
+    width: auto;
+    padding: 8px 12px;
+}
+
+
+tbody tr:hover {
+    background: #f4f4f4;
+}
+
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 8px 5px;
+    }
+}

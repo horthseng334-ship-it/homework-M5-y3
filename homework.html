@@ -1,0 +1,178 @@
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        margin: 0;
+        padding: 30px;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: auto;
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 25px;
+    }
+
+    form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 15px;
+    }
+
+    button {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        color: white;
+        font-size: 14px;
+    }
+
+    #addStudent {
+        grid-column: span 2;
+        background: #28a745;
+        font-size: 16px;
+    }
+
+    #addStudent:hover {
+        background: #218838;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    th, td {
+        padding: 12px;
+        text-align: center;
+        border: 1px solid #ddd;
+    }
+
+    th {
+        background: #007bff;
+        color: white;
+    }
+
+    tr:nth-child(even) {
+        background: #f2f2f2;
+    }
+
+    .edit-btn {
+        background: #ffc107;
+        color: black;
+        margin: 2px;
+    }
+
+    .delete-btn {
+        background: #dc3545;
+        margin: 2px;
+    }
+
+    .edit-btn:hover {
+        background: #e0a800;
+    }
+
+    .delete-btn:hover {
+        background: #c82333;
+    }
+
+    .empty {
+        color: #777;
+        padding: 20px;
+    }
+
+    @media (max-width: 600px) {
+        body {
+            padding: 10px;
+        }
+
+        form {
+            grid-template-columns: 1fr;
+        }
+
+        #addStudent {
+            grid-column: span 1;
+        }
+
+        .container {
+            padding: 15px;
+            overflow-x: auto;
+        }
+    }
+</style>
+
+<h1>Student Management</h1>
+
+<!-- Student Form -->
+<form id="studentForm">
+
+    <input type="number"
+           id="studentId"
+           placeholder="Student ID"
+           min="1"
+           required>
+
+    <input type="text"
+           id="studentName"
+           placeholder="Student Name"
+           required>
+
+    <input type="number"
+           id="studentAge"
+           placeholder="Student Age"
+           min="1"
+           required>
+
+    <select id="studentGender" required>
+        <option value="" disabled selected>
+            Select Gender
+        </option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+    </select>
+
+    <button id="addStudent" type="submit">
+        Add Student
+    </button>
+
+</form>
+
+<!-- Student Table -->
+<table id="studentTable">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody id="tbody">
+    </tbody>
+</table>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <main class="table-container">
+        <h1>Student Grades</h1>
+   <table id="Grades-table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Subject</th>
+            <th>Grade</th>
+        </tr>
+    </thead>
+    <tbody id="table-body"></tbody>
+   </table>
+    </main>
+    <script src="script.js">
+        const StudentList = [
+            { name: "Sokheng", subject:"Math", grade: "A"},
+            { name: "Bora", subject: "Science", grade: "B"},
+            { name: "chanthy", subject: "History", grade: "c"},
+        ];
+        function renderTable() {
+            const tableBody = document.getElementById("table-body");
+            tableBody.innerHTML = StudentList
+            .map ((student) => `
+            tr
+            `)
+        }
+    </script>
+</body>
+</html>

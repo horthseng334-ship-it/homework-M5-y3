@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Array and Object</title>
+</head>
+<body>
+    <h2>Array</h2>
+    <p id="fruit"></p>
+
+    <h2>Object</h2>
+    <p id="person"></p>
+
+    <script>
+        // Array
+        let fruits = ['Apple', 'Banana', 'Mango', 'Cherry'];
+
+        fruits.pop();
+        fruits.push('Orange');
+
+        document.getElementById('fruit').innerHTML = fruits;
+
+        // Object
+        let person = {
+            name: 'sok',
+            age: 24,
+            isStudent: true
+        };
+
+        person.age = 26;
+        person.address = 'Phnom Penh';
+
+        document.getElementById('person').innerHTML =
+            'Name: ' + person.name + '<br>' +
+            'Age: ' + person.age + '<br>' +
+            'Student: ' + person.isStudent + '<br>' +
+            'Address: ' + person.address;
+    </script>
+</body>
+</html>
